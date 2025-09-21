@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaCracker - America's Favorite Stacks!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lobster&family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fdf6e3; /* Creamy background */
+            color: #d32f2f; /* Ritz red */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 800px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Lobster', cursive;
+            color: #c62828;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #e5a00d; /* Golden brown */
+            font-size: 1.5rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #5d4037; /* Darker text */
+        }
+
+        .cracker-stack {
+            margin-top: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .cracker {
+            width: 150px;
+            height: 150px;
+            background-color: #fbc02d; /* Cracker gold */
+            border: 5px solid #e5a00d; /* Darker edge */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #d32f2f;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .cracker:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HaCracker</h1>
+        <h2>A Tribute to America's Favorite Stacks!</h2>
+        <p>
+            From parties to midnight snacks, the buttery, flaky, and perfectly salted Ritz cracker has been a staple in American homes for generations. It's more than just a cracker; it's a canvas for your culinary creativity. Cheese, peanut butter, or just on its own—there's no wrong way to enjoy a Ritz!
+        </p>
+        <div class="cracker-stack">
+            <div class="cracker">
+                RITZ
+            </div>
+        </div>
+        <p style="margin-top: 30px;"><strong>Stack 'em high, enjoy the delight!</strong></p>
+    </div>
+</body>
+</html>

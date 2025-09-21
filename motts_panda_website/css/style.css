@@ -1,0 +1,171 @@
+:root {
+    --panda-red: #d1242c;
+    --motts-blue: #004b8d;
+    --dark-bg: #1a1a1a;
+    --light-text: #f0f0f0;
+    --card-bg: #2b2b2b;
+    --accent-gold: #ffc72c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    line-height: 1.6;
+}
+
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1599599810729-14a4ab442266?q=80&w=2070') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    color: white;
+}
+
+.hero-content .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    animation: fadeInDown 1.5s ease-out;
+}
+
+.hero-content .subtitle {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    animation: fadeInUp 1.5s ease-out 0.5s;
+    animation-fill-mode: backwards;
+}
+
+section {
+    padding: 5rem 10%;
+}
+
+.intro-section {
+    background-color: var(--card-bg);
+    text-align: center;
+}
+
+.intro-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-gold);
+}
+
+.dual-focus-section {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.focus-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.focus-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.card-content {
+    padding: 2rem;
+    background-color: var(--card-bg);
+    height: 100%;
+}
+
+.card-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.motts-card h3 { color: var(--motts-blue); }
+.panda-card h3 { color: var(--panda-red); }
+
+.connection-section {
+    background-color: var(--card-bg);
+}
+
+.connection-section h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--accent-gold);
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.connection-point {
+    border: 2px dashed var(--accent-gold);
+    padding: 1.5rem;
+    border-radius: 5px;
+    background-color: var(--dark-bg);
+}
+
+.connection-point h4 {
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.conclusion-section {
+    text-align: center;
+}
+
+.conclusion-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-gold);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--card-bg);
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-content .main-title { font-size: 3rem; }
+    .hero-content .subtitle { font-size: 1.2rem; }
+    section { padding: 3rem 5%; }
+    .dual-focus-section { flex-direction: column; align-items: center; }
+}

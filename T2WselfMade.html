@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T2W - Text-to-Website</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+        :root {
+            --primary-color: #0d1117;
+            --secondary-color: #161b22;
+            --accent-color: #58a6ff;
+            --text-color: #c9d1d9;
+            --header-font: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--header-font);
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 2rem;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .hero {
+            padding: 8rem 0;
+            text-align: center;
+            background: linear-gradient(-45deg, #0d1117, #1c0b2b, #0d1117, #0b223a);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: -webkit-linear-gradient(45deg, #58a6ff, #a371f7, #f778ba);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            animation: fadeInUp 1s ease-out 0.5s;
+            animation-fill-mode: backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease-out 1s;
+            animation-fill-mode: backwards;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.5);
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+        
+        .section.darker {
+            background-color: var(--secondary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #30363d;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .darker .card {
+            background-color: var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .review-card {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-card p {
+            margin-bottom: 1rem;
+        }
+
+        .review-card .author {
+            font-weight: 700;
+            font-style: normal;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-in-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">T2W</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>This Website Was Made by T2W.</h1>
+                <p>You are looking at a site generated by Text-to-Website. We told our AI we needed a cool, modern, animated launch page for a product that creates websites from text... and this is what it built.</p>
+                <a href="#features" class="cta-button">See The Magic</a>
+            </div>
+        </section>
+
+        <section id="features" class="section darker">
+            <div class="container">
+                <h2 class="section-title reveal">One Prompt. Infinite Possibilities.</h2>
+                <div class="grid">
+                    <div class="card reveal" style="transition-delay: 0.1s;">
+                        <h3>Powered by Google Gemini</h3>
+                        <p>Leveraging the world's most advanced reasoning engine to understand nuance and transform your creative vision into pixel-perfect reality.</p>
+                    </div>
+                    <div class="card reveal" style="transition-delay: 0.2s;">
+                        <h3>One-Click Creation</h3>
+                        <p>No complex setups. No configuration files. Just your idea and a single click. Go from concept to a live website in seconds, not weeks.</p>
+                    </div>
+                    <div class="card reveal" style="transition-delay: 0.3s;">
+                        <h3>You Own The Code</h3>
+                        <p>We don't just give you a website; we give you the keys. Receive clean, well-commented code and complete documentation to maintain or expand it yourself.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Raving Reviews (Generated by T2W, of course)</h2>
+                <div class="grid">
+                    <div class="review-card reveal" style="transition-delay: 0.1s;">
+                        <p>"I'm not a developer, but T2W made me feel like one. I launched my portfolio site in the time it took to drink my morning coffee. Unbelievable."</p>
+                        <span class="author">- Sarah J, Graphic Designer</span>
+                    </div>
+                    <div class="review-card reveal" style="transition-delay: 0.2s;">
+                        <p>"The documentation it generated was the real game-changer. I could actually understand and tweak the CSS myself. There's no vendor lock-in, just pure empowerment."</p>
+                        <span class="author">- Mike R, Startup Founder</span>
+                    </div>
+                     <div class="review-card reveal" style="transition-delay: 0.3s;">
+                        <p>"We prompted for 'a slick, responsive landing page for a SaaS product with animated testimonials' and it delivered this exact site. It's not just a tool, it's a partner."</p>
+                        <span class="author">- The T2W Team</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Text-to-Website. All Rights Reserved. (Probably)</p>
+        </div>
+    </footer>
+
+    <script>
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            
+            for (let i = 0; i < reveals.length; i++) {
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150; // Distance from bottom of viewport to trigger
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                } else {
+                    // Optional: remove class to re-trigger animation on scroll up
+                    // reveals[i].classList.remove('active'); 
+                }
+            }
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial check on load
+        revealOnScroll();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.main-header.scrolled {
+  background-color: rgba(254, 249, 243, 0.9);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 0.5rem 0;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--heading-font);
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo svg {
+  color: var(--secondary-color);
+}
+
+.main-header nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.main-header nav a {
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  position: relative;
+  color: var(--primary-color);
+}
+
+.main-header nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--secondary-color);
+  transition: width 0.3s ease;
+}
+
+.main-header nav a:hover::after, .main-header nav a.active::after {
+  width: 100%;
+}
+
+.cart-icon {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cart-icon:hover {
+  transform: scale(1.1);
+  color: var(--accent-color);
+}

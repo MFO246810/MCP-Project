@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Watermelon Revelation</title>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 25px rgba(227, 28, 121, 0.4), inset 0 0 15px rgba(0, 150, 136, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(227, 28, 121, 0.7), inset 0 0 20px rgba(0, 150, 136, 0.5); }
+            100% { box-shadow: 0 0 25px rgba(227, 28, 121, 0.4), inset 0 0 15px rgba(0, 150, 136, 0.3); }
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f3e5ab; /* Sandy desert color */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        h1, h2 {
+            font-family: 'Verdana', sans-serif;
+            color: #d63384; /* Watermelon Pink */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        p, blockquote {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+        }
+
+        blockquote {
+            font-style: italic;
+            color: #555;
+            border-left: 4px solid #009688; /* Arizona Teal */
+            padding-left: 1rem;
+            margin-left: 0;
+            margin-right: 0;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+        }
+
+        .revelation {
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 2s forwards;
+        }
+        
+        .can-artifact {
+            width: 150px;
+            height: 280px;
+            background: linear-gradient(180deg, #f0f0f0, #dcdcdc);
+            border: 5px solid;
+            border-color: #009688 #d63384 #d63384 #009688; /* Teal and Pink borders */
+            border-radius: 10px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-shadow: 2px 2px 4px #000;
+            animation: pulse 4s infinite ease-in-out;
+            position: relative;
+        }
+
+        .can-artifact::before {
+            content: 'WATERMELON';
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d63384;
+            letter-spacing: 2px;
+        }
+        
+        .can-artifact::after {
+            content: 'FRUIT JUICE COCKTAIL';
+            font-size: 0.8rem;
+            color: #009688;
+            position: absolute;
+            bottom: 20px;
+        }
+
+        .truths {
+            list-style: none;
+            padding: 0;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 3s forwards;
+        }
+
+        .truths li {
+            background: rgba(0, 150, 136, 0.1);
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 5px solid #d63384;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .truths li:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #777;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 4s forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .can-artifact {
+                width: 120px;
+                height: 224px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Watermelon Revelation</h1>
+        </header>
+        
+        <main>
+            <blockquote>
+                The wind howling. The sun beating down. In the distance, someone, somewhere, is filled with knowledge. The knowledge, above all else, that they, that one, special person, is enjoying an ARIZONA WATERMELON FRUIT JUICE COCKTAIL.
+            </blockquote>
+            
+            <p>
+                For millennia, seekers have traversed scorched earth, their lips cracked, their spirits tested, searching not for water, but for an answer. They sought a truth that could quench a thirst deeper than the body's—a thirst of the soul. They asked the sun, the sand, the stoic cacti, but received only silence. The secret, they learned, was not written in the stars, but held within a vessel.
+            </p>
+
+            <div class="revelation">
+                <h2>The Artifact of Quenched Desire</h2>
+                <p>And then, it was found. Not in an ancient tomb, but in the radiant chill of a convenience store cooler. A can, adorned with the sacred geometry of the watermelon and the calming teal of a hidden oasis.</p>
+                
+                <div class="can-artifact" aria-label="An artistic representation of the Arizona Watermelon can.">
+                </div>
+
+                <p>To hold it is to feel the promise. To open it is to hear the whisper of salvation. To drink it... is to know.</p>
+            </div>
+
+            <div class="truths-section" style="margin-top: 2rem;">
+                <h2>The Three Truths of the Can</h2>
+                <ul class="truths">
+                    <li><strong>I. The First Truth:</strong> True relief is not the absence of heat, but the presence of sweet, liquid bliss. It is the counterpoint that makes the symphony.</li>
+                    <li><strong>II. The Second Truth:</strong> The greatest knowledge is not learned, but tasted. It is a torrent of watermelon essence that washes away all doubt, all worry, all thirst.</li>
+                    <li><strong>III. The Third Truth:</strong> Enlightenment is 99 cents plus tax. It is accessible to all who seek it. The path is not one of austerity, but of simple, profound enjoyment.</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>This is not an endorsement. This is not an advertisement. This is a testament.</p>
+            <p>You know what you must do.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The THICC BUDDY 40</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --primary-color: #FF4500; /* Orangey Red */
+            --secondary-color: #1a1a1a;
+            --text-color: #f0f0f0;
+            --bg-color: #121212;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .hero h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 10vw;
+            color: var(--primary-color);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        .hero p.tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-top: 1rem;
+            letter-spacing: 2px;
+        }
+        
+        .intro-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 2rem 0;
+            line-height: 1.6;
+        }
+
+        .section {
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--secondary-color);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 4rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .wielder-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .wielder-section p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .cta-section {
+            text-align: center;
+        }
+
+        .cta-button {
+            font-family: 'Anton', sans-serif;
+            background: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 1.5rem 4rem;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulseGlow {
+            from {
+                text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+            }
+            to {
+                text-shadow: 0 0 20px #ff6347, 0 0 40px #ff6347;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <p class="intro-text">Lip balm. Keychain. Iced coffee. The only thing anyone in the room will notice. No one can take their eyes off of it. And, of course, the one wielding it...</p>
+        <h1>THICC BUDDY 40</h1>
+        <p class="tagline">One Size. Fits All. Commands The Room.</p>
+    </div>
+
+    <main class="container">
+        <section id="features" class="section">
+            <h2>What Makes It Awesome</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Absolute Unit Construction</h3>
+                    <p>Forged from aerospace-grade stainless steel, the THICC BUDDY 40 isn't just a tumbler; it's an heirloom. Drop it, ding it, defy physics with it. It endures.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Cryo-Temp Insulation</h3>
+                    <p>Our proprietary vacuum-sealed walls create a temporal rift for your beverage. Iced coffee stays frosty past sundown. Hot tea remains volcanic for hours. Time is irrelevant.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>The Power Grip Handle</h3>
+                    <p>Ergonomically sculpted to fit your hand with unparalleled confidence. This isn't just a handle; it's a conduit of power. You don't hold it, you command it.</p>
+                </div>
+                 <div class="feature-card">
+                    <h3>The Status Symbol</h3>
+                    <p>Carrying the THICC BUDDY 40 isn't a choice, it's a declaration. It says "I have my life together, and my beverage is at its optimal temperature."</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="wielder" class="section">
+            <h2>The Wielder</h2>
+            <div class="wielder-section">
+                <p>"They walk into a room, and silence falls. Not out of fear, but out of awe. Their confidence is palpable, their style undeniable. At their side, gleaming under the light, is the THICC BUDDY 40. It's more than hydration; it's a centerpiece. A testament to a person who accepts no compromises. You don't just carry it. You wield it."</p>
+            </div>
+        </section>
+
+        <section id="cta" class="section cta-section">
+            <h2>Your Destiny Awaits.</h2>
+            <p style="margin-bottom: 2.5rem; font-size: 1.2rem;">Join the elite. Embrace the THICCness.</p>
+            <a href="#" class="cta-button">Claim Your THICC BUDDY 40</a>
+        </section>
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>

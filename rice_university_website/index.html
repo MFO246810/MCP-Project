@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice University: Unconventional Wisdom</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap');
+
+        :root {
+            --rice-blue: #00205B;
+            --rice-gray: #505050;
+            --light-gray: #f4f4f4;
+            --accent-color: #C1B59E; /* A softer, parchment-like color */
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--rice-blue);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header & Nav */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: top 0.3s;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--rice-blue);
+            text-decoration: none;
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .navbar .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .navbar .nav-links a {
+            text-decoration: none;
+            color: var(--rice-gray);
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .navbar .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--rice-blue);
+            transition: width 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            color: var(--rice-blue);
+        }
+        
+        .navbar .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 32, 91, 0.6), rgba(0, 32, 91, 0.4)), url('https://news.rice.edu/sites/g/files/bxs1656/files/styles/16x9_1920x1080/public/2021-08/Lovett-Hall-dusk.jpg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 1rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            font-family: 'Merriweather', serif;
+            font-weight: 300;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .content-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-section:nth-child(even) {
+            background-color: var(--light-gray);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            bottom: 0;
+            left: 20%;
+            background: var(--rice-blue);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .grid-2 img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Campus Life Section */
+        .colleges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .college-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .college-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.12);
+        }
+
+        .college-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: var(--rice-blue);
+            color: #fff;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .main-footer .container p {
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+        }
+
+        .main-footer .social-links a {
+            color: #fff;
+            margin: 0 0.75rem;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .main-footer .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media(max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem 0;
+            }
+            .navbar .nav-links {
+                margin-top: 1rem;
+            }
+            .navbar .nav-links li {
+                margin: 0 0.75rem;
+            }
+            .hero {
+                padding-top: 120px; /* Adjust for stacked nav */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .grid-2 img {
+                margin-top: 2rem;
+            }
+            .grid-2.reverse-mobile div:first-child {
+                order: 2;
+            }
+            .grid-2.reverse-mobile img {
+                order: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header" id="main-header">
+        <nav class="navbar container">
+            <a href="#" class="logo">RICE</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#campus-life">Campus Life</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Rice University</h1>
+            <p>Unconventional Wisdom</p>
+        </div>
+    </section>
+
+    <main>
+        <section id="about" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>A Legacy of Excellence</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3>More Than a Century of Innovation</h3>
+                        <p>Founded in 1912, Rice University is a comprehensive research university located on a 300-acre, tree-lined campus in Houston, Texas. Rice is renowned for its distinguished faculty, outstanding undergraduate and graduate programs, and a student-to-faculty ratio of just 6-to-1. Our commitment to teaching and research excellence consistently places us among the nation's top 20 universities.</p>
+                        <p>From its inception, Rice has been dedicated to groundbreaking research and the betterment of our world. The university's culture of collaboration, which crosses disciplines and encourages unconventional thinking, has led to discoveries in fields ranging from nanotechnology and space science to the humanities and social sciences.</p>
+                    </div>
+                    <img src="https://news.rice.edu/sites/g/files/bxs1656/files/inline-images/210813_Move-In_Fit_009.jpg" alt="Students walking on Rice University campus">
+                </div>
+            </div>
+        </section>
+
+        <section id="academics" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>World-Class Academics</h2>
+                </div>
+                <div class="grid-2 reverse-mobile">
+                    <img src="https://business.rice.edu/sites/g/files/bxs1851/files/styles/16x9_1920x1080/public/2019-09/190828_Partio-3_Fit.jpg" alt="A modern classroom at Rice University">
+                    <div>
+                        <h3>Schools of Distinction</h3>
+                        <p>Rice's academic community is organized into eight schools, each fostering an environment of intellectual curiosity and rigorous scholarship. Students benefit from small class sizes, direct access to leading professors, and abundant research opportunities.</p>
+                        <ul>
+                            <li>School of Architecture</li>
+                            <li>Jones Graduate School of Business</li>
+                            <li>Brown School of Engineering</li>
+                            <li>School of Humanities</li>
+                            <li>Shepherd School of Music</li>
+                            <li>Wiess School of Natural Sciences</li>
+                            <li>School of Social Sciences</li>
+                            <li>Glasscock School of Continuing Studies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="campus-life" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>The Residential College System</h2>
+                </div>
+                <p style="text-align:center; max-width: 800px; margin: -2rem auto 4rem auto;">The heart of the Rice undergraduate experience is the residential college system. More than just dorms, the 11 residential colleges are small, diverse communities that provide support, social life, and self-governance, creating a unique and close-knit campus culture.</p>
+                <div class="colleges-grid">
+                    <div class="college-card"><h3>Baker College</h3></div>
+                    <div class="college-card"><h3>Will Rice College</h3></div>
+                    <div class="college-card"><h3>Hanszen College</h3></div>
+                    <div class="college-card"><h3>Wiess College</h3></div>
+                    <div class="college-card"><h3>Jones College</h3></div>
+                    <div class="college-card"><h3>Brown College</h3></div>
+                    <div class="college-card"><h3>Lovett College</h3></div>
+                    <div class="college-card"><h3>Sid Richardson College</h3></div>
+                    <div class="college-card"><h3>Martel College</h3></div>
+                    <div class="college-card"><h3>McMurtry College</h3></div>
+                    <div class="college-card"><h3>Duncan College</h3></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>Rice University | 6100 Main Street, Houston, TX 77005</p>
+            <p>&copy; 2024 Rice University. All Rights Reserved.</p>
+            <div class="social-links">
+                <!-- Using placeholder links -->
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Font Awesome for social icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate on scroll
+            const sections = document.querySelectorAll('.content-section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Hide header on scroll down
+            let lastScrollTop = 0;
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrollTop > lastScrollTop && scrollTop > 80) {
+                    header.style.top = '-80px';
+                } else {
+                    header.style.top = '0';
+                }
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // For Mobile or negative scrolling
+            }, false);
+        });
+    </script>
+
+</body>
+</html>

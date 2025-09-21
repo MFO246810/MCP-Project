@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reality Shifter - Your Universe, Your Rules.</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #121212;
+            color: #00ff00;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 800px;
+            padding: 20px;
+        }
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+            50% { text-shadow: 0 0 20px #8A2BE2, 0 0 30px #8A2BE2; }
+            100% { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+        }
+        header h1 {
+            font-size: 3rem;
+            animation: pulse-glow 4s infinite ease-in-out;
+            margin-bottom: 0;
+            color: #fff;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+        }
+        .product-image {
+            width: 300px;
+            height: 300px;
+            background-color: #222;
+            border: 2px solid #8A2BE2;
+            margin: 40px auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #555;
+            box-shadow: 0 0 25px #8A2BE2, inset 0 0 15px #00ff0044;
+        }
+        .product-info h2 {
+            color: #ffffff;
+            border-bottom: 1px solid #00ff00;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .product-info p, .product-info li {
+            text-align: left;
+            line-height: 1.6;
+            color: #cccccc;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li::before {
+            content: '>> ';
+            color: #00ff00;
+            font-weight: bold;
+        }
+        .buy-section {
+            margin-top: 50px;
+        }
+        @keyframes button-shimmer {
+            0% { background-position: -500px 0; }
+            100% { background-position: 500px 0; }
+        }
+        .buy-button {
+            background: linear-gradient(to right, #8A2BE2 20%, #00ff00 40%, #00ff00 60%, #8A2BE2 80%);
+            background-size: 200% auto;
+            color: #121212;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            animation: button-shimmer 2.5s infinite linear;
+            transition: transform 0.2s ease-in-out;
+        }
+        .buy-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #8A2BE2;
+        }
+        .price {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        footer {
+            margin-top: 60px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.2rem; }
+            .product-image { width: 200px; height: 200px; }
+            .buy-button { padding: 15px 30px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Reality Shifter&trade;</h1>
+            <p>Your Universe. Your Rules. Everyone Else Just Lives In It.</p>
+        </header>
+
+        <main>
+            <div class="product-image">
+                <span>[Conceptual Rendering: A pulsing, obsidian sphere]</span>
+            </div>
+            <section class="product-info">
+                <h2>Stop Wishing. Start Willing.</h2>
+                <p>
+                    Are you tired of petty annoyances? Misplaced keys? That one red light that ALWAYS gets you? The Reality Shifter&trade; is not a device of magic; it's a device of *suggestion*. It whispers to the quantum foam, subtly nudging probabilities in your favor.
+                </p>
+                <ul>
+                    <li><strong>Uncanny Convenience:</strong> The perfect parking spot opens up. Your toast never lands butter-side down. The item you need is always on sale.</li>
+                    <li><strong>Subtle Influence:</strong> Notice how conversations just seem to go your way? How your 'bad jokes' suddenly land perfectly? That's the Shifter's aura at work.</li>
+                    <li><strong>Plausible Deniability:</strong> To everyone else, you're just 'lucky'. They'll never suspect you're the architect of your own perfect reality. It's the ultimate, undetectable life-hack.</li>
+                </ul>
+                <p>
+                    <strong>Warning:</strong> Side effects may include an inflated sense of self-worth and a growing suspicion from friends and family that something is 'off'. We are not responsible for any rifts in the space-time continuum or existential crises in others.
+                </p>
+            </section>
+
+            <section class="buy-section">
+                <h2>Seize Control.</h2>
+                <p class="price">Price: Your Old, Boring Reality</p>
+                <button class="buy-button" onclick="alert('Congratulations. The transaction is complete. A Shifter has been dispatched to your temporal location. Or was it always there...?')">Acquire Now</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024, Diabolical Devices Inc. All rights reserved. Or are they?</p>
+        </footer>
+    </div>
+</body>
+</html>
